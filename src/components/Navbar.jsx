@@ -5,7 +5,7 @@ import { Menu, Heart } from 'lucide-react';
 export default function Navbar({ carrinho, aoClicarNoCarrinho, aoClicarNaBusca, favoritos, aoClicarNosFavoritos }) {
   
   const abrirZap = () => {
-    window.open("https://wa.me/5517981011042", "_blank");
+    window.open("https://wa.me/55999999999", "_blank");
   };
 
   return (
