@@ -1,6 +1,8 @@
 import React from 'react';
-import { ShoppingBag, Search, MessageCircle } from 'lucide-react';
+import { ShoppingCart, Search, MessageCircle, Computer } from 'lucide-react';
 import { Menu, Heart } from 'lucide-react';
+
+
 
 export default function Navbar({ carrinho, aoClicarNoCarrinho, aoClicarNaBusca, favoritos, aoClicarNosFavoritos }) {
   
@@ -19,7 +21,7 @@ export default function Navbar({ carrinho, aoClicarNoCarrinho, aoClicarNaBusca, 
           {/* --- LOGO DA LOJA --- */}
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.location.reload()}>
             <div className="bg-stone-700 p-1.5 rounded-lg">
-              <ShoppingBag className="w-5 h-5 text-[#e2e8f0]" />
+              <Computer className="w-5 h-5 text-[#e2e8f0]" />
             </div>
             <div className="flex flex-col -space-y-1">
               {/* Fonte 'Great Vibes' em Branco para destacar no fundo vinho */}
@@ -60,7 +62,7 @@ export default function Navbar({ carrinho, aoClicarNoCarrinho, aoClicarNaBusca, 
               onClick={aoClicarNoCarrinho} // <--- Conectado para abrir a sacola
               className="relative p-2 text-white hover:scale-110 cursor-pointer transition-transform"
             >
-              <ShoppingBag className="w-6 h-6" />
+              <ShoppingCart className="w-6 h-6" />
               {carrinho.length > 0 && (
                 <span className="absolute top-0 right-0 bg-white text-[#ff0000] text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full animate-bounce shadow-lg">
                   {carrinho.length}
