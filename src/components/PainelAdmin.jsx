@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Plus, Edit, Trash2, X, Store, LogOut, LayoutTemplate, Package, Save, ChevronDown, Eye, EyeOff } from 'lucide-react';
 import IconeDinamico from './IconeDinamico';
+import { API, apiAdmin } from '../api';
 
 const BANNER_CONFIG_PADRAO = {
   titulo: 'Bem-vindo ao StoreCore',
@@ -87,14 +88,13 @@ export default function PainelAdmin({ voltarParaHome, fazerLogout }) {
 
   const carregarEstatisticas = async () => {
     try {
-      const res = await fetch('https://bazar-api-22ky.onrender.com/admin/estatisticas');
-      if (res.ok) setEstatisticas(await res.json());
+      setEstatisticas(await apiAdmin('/admin/estatisticas'));
     } catch { console.error("Erro ao carregar estatísticas"); }
   };
 
   const carregarBanner = async () => {
     try {
-      const res = await fetch('https://bazar-api-22ky.onrender.com/banner');
+      const res = await fetch(`${API}/banner`);
       if (res.ok) {
         const dados = normalizarBannerConfig(await res.json());
         setBannerConfig(dados);
@@ -116,7 +116,7 @@ export default function PainelAdmin({ voltarParaHome, fazerLogout }) {
     try {
       const paginaAtual = novo ? 1 : pagina + 1;
       // API nova do admin (traz os invisíveis também)
-      let url = `https://bazar-api-22ky.onrender.com/admin/produtos?pagina=${paginaAtual}`;
+      let url = `/admin/produtos?pagina=${paginaAtual}`;
       
       if (termoBusca.trim()) {
         url += `&busca=${encodeURIComponent(termoBusca.trim())}`;
@@ -125,8 +125,7 @@ export default function PainelAdmin({ voltarParaHome, fazerLogout }) {
         url += `&semFoto=true`;
       }
 
-      const res = await fetch(url);
-      const novosProdutos = await res.json();
+      const novosProdutos = await apiAdmin(url);
 
       setProdutos(prev => novo ? novosProdutos : [...prev, ...novosProdutos]);
       setPagina(paginaAtual);
@@ -171,14 +170,13 @@ export default function PainelAdmin({ voltarParaHome, fazerLogout }) {
   // --- 2. FUNÇÕES DO BANNER ---
   const salvarBanner = async () => {
     try {
-      await fetch('https://bazar-api-22ky.onrender.com/banner', {
+      await apiAdmin('/banner', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(bannerConfig)
       });
       alert("Banner atualizado com sucesso! Veja na Home. 🎨");
-    } catch { 
-      alert("Erro ao salvar banner."); 
+    } catch (erro) {
+      alert(erro.message);
     }
   };
 
@@ -186,16 +184,15 @@ export default function PainelAdmin({ voltarParaHome, fazerLogout }) {
   const toggleVisibilidade = async (id, statusAtual) => {
     try {
       const novoStatus = statusAtual === false ? true : false; 
-      await fetch(`https://bazar-api-22ky.onrender.com/admin/produtos/${id}/visibilidade`, {
+      await apiAdmin(`/admin/produtos/${id}/visibilidade`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ visivel: novoStatus })
       });
       setProdutos(produtos.map(p => p.id === id ? { ...p, visivel: novoStatus } : p));
       carregarProdutos(true);
       carregarEstatisticas();
-    } catch {
-      alert("Erro ao alterar visibilidade.");
+    } catch (erro) {
+      alert(erro.message);
     }
   };
   
@@ -214,16 +211,13 @@ export default function PainelAdmin({ voltarParaHome, fazerLogout }) {
         visivel: produtoEditando.visivel !== false
       };
 
-      const url = produtoEditando.id ? `https://bazar-api-22ky.onrender.com/admin/produtos/${produtoEditando.id}` : `https://bazar-api-22ky.onrender.com/admin/produtos`;
+      const url = produtoEditando.id ? `/admin/produtos/${produtoEditando.id}` : '/admin/produtos';
       const metodo = produtoEditando.id ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const produtoSalvo = await apiAdmin(url, {
         method: metodo,
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(dadosParaSalvar)
       });
-      
-      const produtoSalvo = await res.json();
 
       if (produtoEditando.id) {
         setProdutos(prev => prev.map(p => p.id === produtoEditando.id ? { ...p, ...dadosParaSalvar } : p));
@@ -237,8 +231,8 @@ export default function PainelAdmin({ voltarParaHome, fazerLogout }) {
         carregarEstatisticas();
       }
       setProdutoEditando(null);
-    } catch {
-      alert("Erro ao salvar produto.");
+    } catch (erro) {
+      alert(erro.message);
     } finally {
       setSalvando(false);
     }
@@ -247,12 +241,12 @@ export default function PainelAdmin({ voltarParaHome, fazerLogout }) {
   const handleDeletar = async (id) => {
     if (window.confirm("Atenção: Deseja realmente excluir este produto permanentemente?")) {
       try {
-        await fetch(`https://bazar-api-22ky.onrender.com/admin/produtos/${id}`, { method: 'DELETE' });
+        await apiAdmin(`/admin/produtos/${id}`, { method: 'DELETE' });
         setProdutos(prev => prev.filter(p => p.id !== id));
         carregarProdutos(true);
         carregarEstatisticas();
-      } catch { 
-        alert("Erro ao deletar. Verifique a conexão."); 
+      } catch (erro) {
+        alert(erro.message);
       }
     }
   };

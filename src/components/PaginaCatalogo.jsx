@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Search, X, ShoppingBag } from 'lucide-react';
 import ProdutoCard from './ProdutoCard';
+import { API } from '../api';
 
 export default function PaginaCatalogo({ 
   adicionarAoCarrinho, 
@@ -37,7 +38,7 @@ export default function PaginaCatalogo({
       const paginaAtual = novo ? 1 : pagina;
       
       // Monta a URL base
-      let url = `https://bazar-api-22ky.onrender.com/produtos?pagina=${paginaAtual}`;
+      let url = `${API}/produtos?pagina=${paginaAtual}`;
       
       // Adiciona categoria se não for "Todas"
       if (categoriaAtiva !== 'Todas') {

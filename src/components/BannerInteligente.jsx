@@ -1,5 +1,4 @@
 import React from 'react';
-import { Image as ImageIcon } from 'lucide-react';
 import IconeDinamico from './IconeDinamico';
 
 const BANNER_PADRAO = {
@@ -70,27 +69,17 @@ export default function BannerInteligente({ dados }) {
         </div>
 
         {/* Lado Direito: Imagem Dinâmica */}
-        <div className="md:w-1/2 mt-10 md:mt-0 flex justify-center md:justify-end w-full z-10">
-          <div className="relative w-full max-w-md aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/30 rotate-2 hover:rotate-0 transition-transform duration-500 bg-white/10 backdrop-blur-sm">
-            
-            {config.imagem ? (
+        {config.imagem && (
+          <div className="md:w-1/2 mt-10 md:mt-0 flex justify-center md:justify-end w-full z-10">
+            <div className="relative w-full max-w-md aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/30 rotate-2 hover:rotate-0 transition-transform duration-500 bg-white/10 backdrop-blur-sm">
               <img 
                 src={config.imagem} 
                 alt={config.titulo}
                 className="w-full h-full object-cover"
               />
-            ) : (
-              // Se não tiver imagem, mostra um placeholder elegante
-              <div className="w-full h-full flex flex-col items-center justify-center text-center p-6">
-                <ImageIcon className="w-16 h-16 mb-2 opacity-30" style={{ color: config.corTexto }} />
-                <span className="text-xs font-bold opacity-50 uppercase tracking-widest" style={{ color: config.corTexto }}>
-                  Sem Imagem Definida
-                </span>
-              </div>
-            )}
-
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Efeito Decorativo de Fundo (Círculos sutis) */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>

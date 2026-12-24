@@ -1,16 +1,34 @@
-# React + Vite
+# StoreCore
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+E-commerce com vitrine, carrinho e painel administrativo.
 
-Currently, two official plugins are available:
+**No ar:** https://storecore-ecommerce.vercel.app (o servidor é gratuito e pode levar até 1 minuto para acordar)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Painel administrativo do StoreCore](docs/painel.webp)
 
-## React Compiler
+## O problema
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O projeto nasceu de um site feito para a loja da minha família, que precisava mostrar os produtos e receber pedidos sem depender de alguém mexendo no código. Esta versão é uma demonstração, com marca genérica.
 
-## Expanding the ESLint configuration
+## O que faz
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Catálogo com busca, categorias, favoritos e carrinho salvos no navegador
+- Pedido enviado pelo WhatsApp com a lista de produtos
+- Painel para criar, editar, ocultar e destacar produtos e para personalizar o banner
+
+## Como testar o painel
+
+Clique no cadeado do rodapé e em **Acessar como Recrutador**. Esse acesso vê tudo, mas o servidor não salva alterações.
+
+## Tecnologias
+
+React, Vite e Tailwind CSS no front-end. A API usa Node.js, Express e PostgreSQL e fica em um repositório separado.
+
+## Como rodar
+
+```bash
+npm install
+npm run dev
+```
+
+Por padrão o site usa a API publicada. Para usar outra, crie um `.env.local` com `VITE_API_URL=http://localhost:3001`.

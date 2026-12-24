@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Lock, ArrowLeft, AlertCircle, Zap } from 'lucide-react'; // Adicionamos o Zap aqui
+import { API, salvarToken } from '../api';
 
 export default function LoginAdmin({ voltarParaHome, aoLogarComSucesso }) {
   const [email, setEmail] = useState('');
@@ -13,13 +14,14 @@ export default function LoginAdmin({ voltarParaHome, aoLogarComSucesso }) {
     setErro('');
 
     try {
-      const resposta = await fetch('https://bazar-api-22ky.onrender.com/login', {
+      const resposta = await fetch(`${API}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, senha })
       });
       
       if (resposta.ok) {
+        salvarToken((await resposta.json()).token);
         aoLogarComSucesso();
       } else {
         const dadosErro = await resposta.json();

@@ -57,7 +57,7 @@ export default function Footer({ irParaLogin }) {
             <ul className="space-y-4 text-sm text-stone-400">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#8B2C3E] shrink-0" />
-                <span>123 Main St, Anytown, CA 12345, USA</span>
+                <span>Rua Exemplo, 123 - Centro</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-[#8B2C3E] shrink-0" />

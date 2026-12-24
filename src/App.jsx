@@ -13,6 +13,7 @@ import Carrinho from './components/Carrinho';
 import SidebarCarrinho from './components/SidebarCarrinho';
 import LoginAdmin from './components/LoginAdmin';
 import PainelAdmin from './components/PainelAdmin';
+import { API, limparToken, temToken } from './api';
 
 function App() {
   const [telaAtual, setTelaAtual] = useState('home');
@@ -20,7 +21,7 @@ function App() {
   const [sidebarAberta, setSidebarAberta] = useState(false);
   
   // Agora o admin é verificado direto no navegador
-  const [usuarioAdmin, setUsuarioAdmin] = useState(() => localStorage.getItem('StoreCore_admin') === 'true');
+  const [usuarioAdmin, setUsuarioAdmin] = useState(temToken);
 
   // --- ESTADOS DE DADOS ---
   const [produtos, setProdutos] = useState([]); 
@@ -54,7 +55,7 @@ function App() {
   // 💡 CRIAMOS UMA FUNÇÃO SEPARADA PARA BUSCAR OS DESTAQUES
   const carregarDestaques = async () => {
     try {
-      const resDestaques = await fetch('https://bazar-api-22ky.onrender.com/produtos?destaque=true');
+      const resDestaques = await fetch(`${API}/produtos?destaque=true`);
       if (resDestaques.ok) setProdutos(await resDestaques.json());
     } catch (error) {
       console.error("Erro ao carregar destaques:", error);
@@ -66,11 +67,11 @@ function App() {
     const carregarTudo = async () => {
       try {
         // 1. Busca o Banner
-        const resBanner = await fetch('https://bazar-api-22ky.onrender.com/banner');
+        const resBanner = await fetch(`${API}/banner`);
         if (resBanner.ok) setBannerConfig(await resBanner.json());
 
         // 2. Busca os Produtos em Destaque
-        const resDestaques = await fetch('https://bazar-api-22ky.onrender.com/produtos?destaque=true');
+        const resDestaques = await fetch(`${API}/produtos?destaque=true`);
         if (resDestaques.ok) setProdutos(await resDestaques.json());
 
       } catch (error) {
@@ -83,14 +84,13 @@ function App() {
   }, []);
 
   const aoLogarComSucesso = () => {
-    localStorage.setItem('StoreCore_admin', 'true');
     setUsuarioAdmin(true);
     setTelaAtual('admin-painel');
   };
 
   // 💡 FUNÇÃO DE LOGOUT REAL
   const fazerLogout = () => {
-    localStorage.removeItem('StoreCore_admin');
+    limparToken();
     setUsuarioAdmin(false);
     setTelaAtual('home');
     window.scrollTo(0,0);
@@ -112,7 +112,7 @@ function App() {
     window.scrollTo(0,0); 
   };
 
-  if (carregando) return <div className="min-h-screen flex items-center justify-center font-bold text-[#8B2C3E]">Carregando StoreCore...</div>;
+  if (carregando) return <div className="min-h-screen flex items-center justify-center flex-col gap-2 p-6 text-center font-bold text-[#8B2C3E]" role="status">Carregando StoreCore...<span className="text-sm font-normal text-slate-500">O servidor gratuito dorme quando não é usado. Pode levar até 1 minuto na primeira visita.</span></div>;
 
   return (
     <div className="bg-stone-50 min-h-screen font-sans relative">

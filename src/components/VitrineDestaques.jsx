@@ -24,7 +24,7 @@ export default function VitrineDestaques({
           </h3>
           <p className="text-slate-500 mt-1 text-sm md:text-base">
             {emModoHome 
-              ? "Produtos selecionados a dedo pela Dona Ana Paula" 
+              ? "Produtos selecionados a dedo para você" 
               : `Mostrando ${produtos.length} itens`}
           </p>
         </div>
